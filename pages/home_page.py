@@ -7,7 +7,7 @@ class HomePage:
         self.home_locator=self.page.locator("#nava")
         self.contact_locator=self.page.locator("//*[@id='navbarExample']/ul/li[2]/a")
         self.about_us_locator=self.page.locator("//*[@id='navbarExample']/ul/li[3]/a")
-        self.cart_locator=self.page.get_by_text("Cart")
+        self.cart_locator=self.page.locator("#cartur")
         self.login_locator=self.page.locator("#login2")
         self.signup_locator=self.page.locator("#signin2")
         self.logout_locator=self.page.locator("#logout2")

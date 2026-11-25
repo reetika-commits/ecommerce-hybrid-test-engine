@@ -13,6 +13,7 @@ class ProductPage:
             self.selected_product_title_locator=self.page.locator(".name")
             self.selected_product_price_locator=self.page.locator(".price-container")
             self.selected_product_description_locator=self.page.locator("//div[@id='more-information']/p")
+            self.add_to_cart_btn_locator = self.page.locator(".btn.btn-success.btn-lg")
         
 
     async def select_product_category(self, category)->None:
@@ -21,7 +22,8 @@ class ProductPage:
           await locator.click()
 
     async def get_all_products(self)->list:
-        return await self.product_title_locator.all_text_contents()         
+          await expect(self.product_container_locator).to_be_visible()
+          return await self.product_title_locator.all_text_contents()         
 
 
     # Samsung galaxy s6
@@ -37,4 +39,5 @@ class ProductPage:
 
         return(title, price, description)
 
-
+    async def add_to_cart(self):
+        await self.add_to_cart_btn_locator.click()

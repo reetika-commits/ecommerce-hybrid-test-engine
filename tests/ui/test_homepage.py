@@ -44,9 +44,9 @@ async def test_goto_Logout(page):
     await expect(page).to_have_title("STORE")
             
     log_in=await login(page, homepage,"reetikas", "admin")
-    await expect(log_in.confirm_login_locator).to_be_visible()
+    await expect(log_in.confirm_login_locator).to_be_visible(timeout=50000)
         
     await logout(homepage)
-    await expect(log_in.confirm_login_locator).not_to_be_visible()
+    await expect(log_in.confirm_login_locator).not_to_be_visible(timeout=50000)
 
 

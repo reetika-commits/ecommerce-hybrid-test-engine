@@ -9,7 +9,7 @@ class ProductAPI:
         
 
     async def retrieve_all_products(self):
-        response=await self.aip_context.get(url=self.products_endpoint)
+        response=await self.api_context.get(url=self.products_endpoint)
         return response
 
     async def retrieve_all_products_by_category(self,category):

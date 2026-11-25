@@ -3,8 +3,6 @@ from playwright.async_api import async_playwright
 from api.auth_api import AuthAPI
 from api.cart_api import CartAPI
 
-
-
 @pytest_asyncio.fixture(scope="session")
 async def api_context():
     '''Fixture to create setup for API test'''
