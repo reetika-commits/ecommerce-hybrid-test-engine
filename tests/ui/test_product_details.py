@@ -14,7 +14,8 @@ from utilities.auth_helpers import goto_url,login,logout
 )
 async def test_category(page:Page,ui_category,api_category ):
     homepage=await goto_url(page)
-    product_list = await get_product_list(page, homepage, ui_category)
+    await login(page,homepage,"reetikas", "admin")
+    product_list = await get_product_list(page, ui_category)
     try:
         assert product_list, "No products returned"
         assert all(item["cat"] == api_category for item in product_list)
@@ -24,7 +25,8 @@ async def test_category(page:Page,ui_category,api_category ):
 @pytest.mark.parametrize("category",('Laptops','Monitors','Phones'))
 async def test_all_product_titles(page,category):
     homepage=await goto_url(page)
-    response_product_list=await get_product_list(page,homepage,category)
+    await login(page,homepage,"reetikas", "admin")
+    response_product_list=await get_product_list(page,category)
     try:
         productpage=ProductPage(page)
         ui_product_list=await productpage.get_all_products()
@@ -40,9 +42,10 @@ async def test_add_product_to_cart(page:Page, category):
     # login
     await login(page,homepage,"reetikas", "admin")
     productpage=ProductPage(page)
+    cart_opened = False
     try:
         #select category
-        async with page.expect_response("**/bycat", timeout=60000) as response:
+        async with page.expect_response("**/bycat", timeout=60000):
             await productpage.select_product_category(category)
         
         # get product list
@@ -64,16 +67,15 @@ async def test_add_product_to_cart(page:Page, category):
         #click cart on homepage
         await homepage.navigate_to_cart()
         await expect(homepage.cart_placeorder_locator).to_be_visible(timeout=50000)
- 
+        cart_opened = True
     finally:
-        cartpage=CartPage(page)
-        await cartpage.clear_cart()
+        if cart_opened:
+            cartpage=CartPage(page)
+            await cartpage.clear_cart()
         await logout(homepage)
 
 
-async def get_product_list(page,homepage,category):
-    await login(page,homepage,"reetikas", "admin")
-    
+async def get_product_list(page,category):
     productpage=ProductPage(page)
     async with page.expect_response("**/bycat") as response:
         await productpage.select_product_category(category)

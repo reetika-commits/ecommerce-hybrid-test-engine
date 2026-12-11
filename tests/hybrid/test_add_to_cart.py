@@ -14,7 +14,9 @@ async def test_ui_add_to_cart_api_verification(page:Page,api_context, auth_token
     #login
     await login(page,homepage,"reetikas", "admin")
     productpage=ProductPage(page)
+    cart_opened = False
     try:
+        
         #select category
         async with page.expect_response("**/bycat", timeout=60000) as response:
             await productpage.select_product_category(category)
@@ -37,18 +39,22 @@ async def test_ui_add_to_cart_api_verification(page:Page,api_context, auth_token
         
         #click cart on homepage
         await homepage.navigate_to_cart()
+        cart_opened = True
         await expect(homepage.cart_placeorder_locator).to_be_visible(timeout=50000)
         await api_verification(page,api_context,auth_token)
     finally:
-        cartpage=CartPage(page)
-        await cartpage.clear_cart()
-        await logout(homepage)
+        if cart_opened:
+            cartpage = CartPage(page)
+            await cartpage.delete_single_item()
+
+    await logout(homepage)
 
 async def api_verification(page, api_context, auth_token):
     cartpage=CartPage(page)
     api_items = await cart_items_details(api_context, auth_token)
     await expect(cartpage.row_locator.first).to_be_visible(timeout=60000)
     ui_items=await cartpage.read_rows()
+    print("ui_items", ui_items)
     assert len(ui_items) == 1
     assert len(api_items) == 1
     assert ui_items[0][1] == api_items[0]
@@ -88,5 +94,5 @@ async def ui_verification(page, products_title):
         assert ui_list[0][1]==products_title
 
     finally:
-        await cartpage.clear_cart()
+        # await cartpage.clear_cart()
         await logout(homepage)

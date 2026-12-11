@@ -23,7 +23,8 @@ async def test_selected_product_details(page:Page, api_context, category):
         #select category
         await productpage.select_product_category(category)
         #retrive all products of given category and get id and title of 1st product
-        product_id, product_title=await get_selected_product_id_title(await productapi.retrieve_all_products_by_category(api_category))
+        product_id, product_title=await get_selected_product_id_title(
+            await productapi.retrieve_all_products_by_category(api_category))
         #click on first product in UI
         await productpage.click_product(product_title)
         await expect(page).to_have_url(f"https://www.demoblaze.com/prod.html?idp_={product_id}")

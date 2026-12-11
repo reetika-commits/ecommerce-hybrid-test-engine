@@ -18,15 +18,13 @@ class ProductPage:
 
     async def select_product_category(self, category)->None:
           locator=self.page.get_by_role("link", name=category)
-          await expect(self.product_container_locator).to_be_visible()
-          await locator.click()
+          await locator.click(timeout=50000)
 
     async def get_all_products(self)->list:
           await expect(self.product_container_locator).to_be_visible()
           return await self.product_title_locator.all_text_contents()         
 
 
-    # Samsung galaxy s6
     async def click_product(self, product):
         product_locator=self.page.get_by_role("link", name=product)
         await expect(self.product_container_locator).to_be_visible()

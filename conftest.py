@@ -31,7 +31,14 @@ async def add_item_to_cart(api_context, auth_token):
         response=await cart_api.delete_item(payload["id"])
 
 ####################################################################
+import pytest
 
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+    setattr(item, f"rep_{report.when}", report)
+    
 @pytest_asyncio.fixture(scope="session")
 async def browser():
     ''' Fixture to initialise browser for UI test'''
@@ -56,7 +63,7 @@ async def context(browser):
             await context.close()
 
 @pytest_asyncio.fixture(scope="function")
-async def page(context):
+async def page(context, request):
     ''' Fixture to initialise page for UI test'''
     
     page=None
@@ -64,6 +71,10 @@ async def page(context):
         page=await context.new_page()
     try:
         yield page
+        if request.node.rep_call.failed:
+           test_name = request.node.name
+           screenshot_path = f"reports/screenshots/{test_name}.png"
+           await page.screenshot(path=screenshot_path)
     finally:
         if page is not None:
             await page.close()

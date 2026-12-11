@@ -1,7 +1,10 @@
 from playwright.async_api import Page
 from pages.product_page import ProductPage
+from utilities.logger import get_logger
 
+logger=get_logger(__name__)
 async def test_homepage(page:Page):
+    logger.info("Test Starting")
     page.on("request", handle_request)
     page.on("response", handle_response)
     page.on("requestfailed", handle_request_failed)
@@ -22,26 +25,23 @@ async def test_homepage(page:Page):
     assert isinstance(response_data["Items"],list)
     assert len(response_data["Items"])>0
 
-
-
-
-
 def handle_request(request):
-    print(
-        request.method,
-        request.resource_type,
-        request.url
+    logger.debug(
+    "Method: %s | Resource: %s | URL: %s",
+    request.method,
+    request.resource_type,
+    request.url
     )
     
     if request.resource_type in ("xhr","fetch") and request.method=="POST":
-        print(f"===={request.resource_type}====")
-        print(f"===={request.post_data}====")
+        logger.debug(request.resource_type)
+        logger.debug(request.post_data)
 
 
 
 def handle_response(response):
-    print(response.status_text)
+    logger.debug(response.status_text)
 
 def handle_request_failed(request):
-    print(request.url)
-    print(request.failure)
+    logger.debug(request.url)
+    logger.debug(request.failure)

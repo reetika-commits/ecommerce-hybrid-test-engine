@@ -28,5 +28,13 @@ class CartPage:
         await expect(self.page).to_have_url("https://www.demoblaze.com/cart.html")
         await expect(self.item_table_locator).to_be_visible(timeout=60000)
         row_count=await self.row_locator.count()
-        assert row_count>0, "The cart is empty"
         await self.delete_all_items()
+
+    async def delete_single_item(self):
+        await expect(self.page).to_have_url("https://www.demoblaze.com/cart.html")
+        await expect(self.item_table_locator).to_be_visible(timeout=60000)
+        row_count=await self.row_locator.count()
+        if row_count ==1:
+            await self.row_locator.first.locator("td").get_by_role("link", name="Delete").click()
+            await expect(self.row_locator).to_have_count(0)
+

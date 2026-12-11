@@ -1,7 +1,9 @@
 from playwright.async_api import Page, expect
 from pages.product_page import ProductPage
+from utilities.logger import get_logger
 import json
 
+logger=get_logger(__name__)
 mock_product={'cat': 'phone',
               'desc': 'This is a mocked product',
               'id': 999, 
@@ -12,6 +14,7 @@ mock_product={'cat': 'phone',
 mock_response={'Items':[mock_product]}
 
 async def test_mock_category_response(page:Page):
+    logger.info("Test Starting")
     failed_requests=[]
     page.on("requestfailed",lambda request:handle_request_failed(request, failed_requests))
     await page.goto("https://www.demoblaze.com/", timeout=60000)
@@ -28,6 +31,7 @@ async def test_mock_category_response(page:Page):
     response_data = await response.json()
     assert response_data==mock_response
     assert not failed_requests
+    logger.info("Test Ends")
  
 async def handle_route(route):
     assert "/bycat" in route.request.url
