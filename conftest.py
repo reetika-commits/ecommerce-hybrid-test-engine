@@ -32,6 +32,9 @@ async def add_item_to_cart(api_context, auth_token):
 
 ####################################################################
 import pytest
+import os
+
+headless=os.getenv("CI", "False").lower()=="true"
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
@@ -44,7 +47,7 @@ async def browser():
     ''' Fixture to initialise browser for UI test'''
     browser=None
     async with async_playwright() as p:
-        browser=await p.firefox.launch(headless=False)
+        browser=await p.firefox.launch(headless=headless)
         try:
             yield browser
         finally:
