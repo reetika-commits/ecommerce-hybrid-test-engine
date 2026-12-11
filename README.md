@@ -1,26 +1,34 @@
-
 # E-Commerce Hybrid Test Engine
 
-An end-to-end test automation framework built with Python, Playwright Async API, and Pytest. The project explores API testing, UI automation, and hybrid API-UI testing through a modular architecture.
+An end-to-end test automation framework built using **Python, Playwright Async API, and Pytest**. The framework combines API testing, UI automation, and hybrid API-UI validation to test e-commerce workflows using [DemoBlaze](https://www.demoblaze.com/) as the application under test.
+
+The project focuses on building reusable automation components, validating application behaviour across different layers, and implementing maintainable asynchronous test automation.
 
 ## Project Objectives
 
 - Build reusable API and UI automation components.
-- Implement independent and maintainable test cases.
-- Explore authentication and session management.
+- Develop independent and maintainable test cases.
+- Implement authentication and session handling.
 - Combine API operations with UI-based verification.
+- Monitor and intercept network requests.
+- Implement request mocking and network failure handling.
 - Apply clean code and separation of concerns.
+- Generate test execution reports.
 - Integrate automated testing into CI/CD.
 
 ## Tech Stack
 
-- Python
-- Playwright (Async API)
-- Pytest
-- pytest-asyncio
-- Git and GitHub
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| Playwright Async API | Browser and API automation |
+| Pytest | Test execution and test organization |
+| pytest-asyncio | Asynchronous test support |
+| pytest-html | HTML test reporting |
+| Logging | Application and test execution logs |
+| Git & GitHub | Version control |
 
-## Project Structure
+## Project Architecture
 
 ```text
 ecommerce-hybrid-test-engine/
@@ -29,12 +37,19 @@ ecommerce-hybrid-test-engine/
 │   ├── product_api.py
 │   └── cart_api.py
 ├── pages/
+│   ├── homepage.py
+│   ├── login.py
+│   ├── product_page.py
+│   └── cart_page.py
 ├── tests/
 │   ├── api/
 │   ├── ui/
-│   └── hybrid/
+│   ├── hybrid/
+│   └── network/
 ├── utilities/
-│   └── assertions.py
+│   ├── assertions.py
+│   ├── auth_helpers.py
+│   └── logger.py
 ├── test_data/
 ├── reports/
 ├── screenshots/
@@ -45,55 +60,92 @@ ecommerce-hybrid-test-engine/
 └── README.md
 ```
 
+*Note: The structure above highlights the main framework components; individual files may evolve as the project develops.*
+
 ## Implemented Features
 
-### API Testing
+### 1. API Testing
 
-- Product listing retrieval.
+- Product listing and category-based product retrieval.
 - User authentication through the DemoBlaze login API.
 - Dynamic authentication token extraction.
 - Add products to cart.
-- Retrieve cart contents.
+- Retrieve cart contents and product details.
 - Delete individual cart entries.
 - Validate HTTP response status and response data.
 - Verify application state after cart operations.
 
-### Framework Design
+### 2. UI Automation
 
-- Modular API classes.
-- Reusable pytest fixtures.
-- Session-scoped API context and authentication fixture.
-- Centralized assertion utilities.
-- Async test execution using Playwright and pytest-asyncio.
+- Asynchronous browser automation using Playwright.
+- Page Object Model (POM) implementation.
+- Reusable page objects and authentication helpers.
+- User login and logout workflows.
+- Product category selection and product detail validation.
+- Add-to-cart and cart verification workflows.
+- Pytest fixtures for browser, context, and page management.
+
+### 3. Hybrid API-UI Testing
+
+Implemented workflows that combine API operations with browser-based verification.
+
+- **API → UI:** Add a product through the API and verify its presence in the UI cart.
+- **UI → API:** Add a product through the UI and verify cart contents through the API.
+- Compare product details retrieved from API responses with the UI.
+- Validate cart state across API and UI interactions.
+
+### 4. Network Monitoring and Interception
+
+- Monitor browser requests and responses.
+- Inspect API calls triggered by UI actions.
+- Validate request methods, payloads, and response status.
+- Capture failed network requests.
+- Handle network failures using Playwright routing.
+- Intercept and mock API responses.
+- Validate UI behaviour using mocked product data.
+
+### 5. Logging and Reporting
+
+- Centralized logging utility.
+- Console and file-based logging.
+- HTML test reports using `pytest-html`.
+- Automatic report generation through pytest configuration.
+- Self-contained HTML reports with execution details and failure information.
 
 ## Setup and Installation
 
-Clone the repository:
+### Prerequisites
+
+- Python 3.12 or compatible version.
+- Git.
+- Internet connection to access DemoBlaze.
+
+### Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/reetika-commits/ecommerce-hybrid-test-engine.git
 cd ecommerce-hybrid-test-engine
 ```
 
-Create a virtual environment:
+### Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it on Windows PowerShell:
+Activate on Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+### Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Install Playwright browser binaries when required:
+### Install Playwright browsers
 
 ```bash
 python -m playwright install
@@ -113,21 +165,81 @@ Run API tests:
 python -m pytest tests/api -v
 ```
 
+Run UI tests:
+
+```bash
+python -m pytest tests/ui -v
+```
+
+Run hybrid tests:
+
+```bash
+python -m pytest tests/hybrid -v
+```
+
+Run network tests:
+
+```bash
+python -m pytest tests/network -v
+```
+
+Run a specific test:
+
+```bash
+python -m pytest tests/network/test_network_monitoring.py -v
+```
+
+## Test Reporting
+
+The framework uses `pytest-html` to generate execution reports.
+
+HTML reporting is configured in `pytest.ini`, so reports are generated automatically when running pytest.
+
+Example:
+
+```bash
+python -m pytest
+```
+
+Report location:
+
+```text
+reports/report.html
+```
+
+Open the generated HTML file in a browser to review test results, execution duration, and failure details.
+
+Generated reports and runtime logs are excluded from version control.
+
 ## Application Under Test
 
 [DemoBlaze](https://www.demoblaze.com/)
 
-## Roadmap
+The framework uses the DemoBlaze e-commerce application to validate product browsing, authentication, cart operations, API behaviour, and UI interactions.
 
-- [ ] Complete independent API test coverage.
-- [ ] Improve test data management.
-- [ ] Implement UI automation using Playwright Async API.
-- [ ] Develop Page Object Model.
-- [ ] Implement hybrid API-UI test scenarios.
-- [ ] Add network monitoring and interception.
-- [ ] Integrate logging and test reporting.
-- [ ] Configure GitHub Actions for CI/CD.
+**Note:** DemoBlaze is an external application. Its availability, response times, and network reliability can affect test execution. Intermittent failures caused by the external application should be distinguished from framework defects.
+
+## Project Status
+
+| Milestone | Status |
+|---|---|
+| Project setup and architecture | Completed |
+| API automation framework | Completed |
+| UI automation and Page Object Model | Completed |
+| Hybrid API-UI testing | Completed |
+| Network monitoring and interception | Completed |
+| Logging and HTML reporting | Completed |
+| GitHub Actions CI/CD | Planned |
+| Final documentation and review | In progress |
+
+## Future Improvements
+
+- Configure GitHub Actions for automated test execution.
+- Publish HTML reports as CI artifacts.
+- Improve CI execution and handling of external application availability.
 
 ## Learning Approach
 
-This project is being developed incrementally, focusing on understanding framework architecture, asynchronous programming, test design, API behaviour, and maintainable automation practices.
+This project was developed incrementally, with an emphasis on understanding asynchronous programming, framework architecture, API behaviour, browser automation, test design, and maintainable automation practices.
+
+The goal is not just to automate test scenarios, but to understand how different testing layers work together in a real-world automation framework.
