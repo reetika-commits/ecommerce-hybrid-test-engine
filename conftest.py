@@ -22,13 +22,19 @@ async def auth_token(api_context):
 
 @pytest_asyncio.fixture(scope="function")
 async def add_item_to_cart(api_context, auth_token):
-    '''FIxture to add item in cart and delete added item in teardown for API test'''
+    '''FIxture clear the cart, if its not empty, add item in cart and delete added item in teardown
+      for API and Hybrid tests'''
     cart_api=CartAPI(api_context)
+    # Start with an empty cart
+    is_cart_empty = await cart_api.clear_cart(auth_token)
+    assert is_cart_empty, "Cart was not empty before test"
     payload= await cart_api.add_product_to_cart(4,auth_token)
     try:
         yield payload
     finally:
-        response=await cart_api.delete_item(payload["id"])
+         # Final cleanup
+        is_cart_empty = await cart_api.clear_cart(auth_token)
+        assert is_cart_empty, "Cart cleanup failed after test"
 
 ####################################################################
 import pytest

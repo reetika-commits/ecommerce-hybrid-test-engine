@@ -62,7 +62,7 @@ async def api_verification(page, api_context, auth_token):
 async def cart_items_details(api_context, auth_token):
     cartapi=CartAPI(api_context)
     cart_response=await cartapi.retrieve_cart_prodid(auth_token)
-    api_items = await api_helper.get_validated_items(cart_response)
+    api_items = await api_helper.get_validated_items(cart_response,allow_empty=False)
     product_details=[]
     for item in api_items:
         cart_prod_response=await cartapi.retrieve_cart_prod_details(item["prod_id"])

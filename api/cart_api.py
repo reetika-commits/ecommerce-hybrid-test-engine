@@ -1,4 +1,4 @@
-
+from utilities.api_helper import get_validated_items
 import uuid
 
 class CartAPI:
@@ -37,3 +37,16 @@ class CartAPI:
       payload={"id":unique_id}
       response=await self.api_context.post(url=self.deleteitem_endpoint, data=payload)
       return response
+
+    async def clear_cart(self,auth_token):
+      response=await self.retrieve_cart_prodid(auth_token)
+      item_list=await get_validated_items(response,allow_empty=True)
+      for item in item_list:
+            await self.delete_item(item["id"])   
+      is_cart_empty= await self.check_cart_empty(auth_token)
+      return is_cart_empty
+
+    async def check_cart_empty(self, auth_token):
+      response = await self.retrieve_cart_prodid(auth_token)
+      item_list = await get_validated_items(response, allow_empty=True)
+      return len(item_list) == 0
