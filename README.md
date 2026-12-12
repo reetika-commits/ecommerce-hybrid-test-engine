@@ -112,6 +112,14 @@ Implemented workflows that combine API operations with browser-based verificatio
 - Automatic report generation through pytest configuration.
 - Self-contained HTML reports with execution details and failure information.
 
+GitHub Actions CI/CD
+- Automated test execution on pushes and pull requests.
+- Python 3.12 environment setup.
+- Playwright Firefox installation in the CI environment.
+- Headless browser execution on GitHub Actions.
+- HTML test report uploaded as a workflow artifact.
+Latest CI validation: 35 tests passed in 68.18 seconds.
+
 ## Setup and Installation
 
 ### Prerequisites
@@ -234,9 +242,9 @@ The framework uses the DemoBlaze e-commerce application to validate product brow
 
 ## Future Improvements
 
-- Configure GitHub Actions for automated test execution.
-- Publish HTML reports as CI artifacts.
-- Improve CI execution and handling of external application availability.
+- Expand test coverage as application behaviour and requirements evolve.
+- Improve handling and diagnostics of intermittent failures from the external application.
+- Explore additional test reporting and analytics where useful.
 
 ## Learning Approach
 
